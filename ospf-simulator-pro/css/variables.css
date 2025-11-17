@@ -1,0 +1,290 @@
+/* ========================================
+   VARIABLES GLOBALES CSS
+   OSPF Simulator Pro v5.0
+   ======================================== */
+
+:root {
+    /* ================================
+       PALETA DE COLORES CLAUDE UI
+       ================================ */
+
+    /* Colores principales */
+    --claude-primary: #C15F3C;
+    --claude-primary-dark: #9F4A2E;
+    --claude-primary-light: #D17456;
+    --claude-primary-hover: #B0543
+
+6;
+
+    /* Colores de fondo */
+    --claude-bg: #FFFFFF;
+    --claude-bg-secondary: #F4F3EE;
+    --claude-bg-tertiary: #E8E6DD;
+    --claude-bg-hover: #EBE9E0;
+
+    /* Colores de texto */
+    --claude-text: #1A1A1A;
+    --claude-text-muted: #6B6B6B;
+    --claude-text-light: #B1ADA1;
+    --claude-text-white: #FFFFFF;
+
+    /* Colores de estado */
+    --claude-success: #7A8A5E;
+    --claude-success-light: #8A9A6E;
+    --claude-warning: #CC8844;
+    --claude-warning-light: #DCA060;
+    --claude-danger: #B8654D;
+    --claude-danger-light: #C8755D;
+    --claude-info: #7B94A6;
+    --claude-info-light: #8BA4B6;
+
+    /* Bordes */
+    --claude-border: #D4D0C5;
+    --claude-border-light: #E8E6DD;
+    --claude-border-dark: #C0BCB1;
+
+    /* Sombras */
+    --claude-shadow: rgba(26, 26, 26, 0.08);
+    --claude-shadow-sm: rgba(26, 26, 26, 0.05);
+    --claude-shadow-md: rgba(26, 26, 26, 0.12);
+    --claude-shadow-lg: rgba(26, 26, 26, 0.18);
+    --claude-shadow-xl: rgba(26, 26, 26, 0.25);
+
+    /* ================================
+       TIPOGRAFÍA
+       ================================ */
+
+    --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                        "Helvetica Neue", Arial, sans-serif;
+    --font-family-mono: 'Monaco', 'Courier New', monospace;
+
+    --font-size-xs: 0.75rem;      /* 12px */
+    --font-size-sm: 0.875rem;     /* 14px */
+    --font-size-base: 1rem;       /* 16px */
+    --font-size-lg: 1.125rem;     /* 18px */
+    --font-size-xl: 1.25rem;      /* 20px */
+    --font-size-2xl: 1.5rem;      /* 24px */
+    --font-size-3xl: 1.875rem;    /* 30px */
+    --font-size-4xl: 2.25rem;     /* 36px */
+
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --line-height-tight: 1.2;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.75;
+
+    /* ================================
+       ESPACIADO
+       ================================ */
+
+    --spacing-xs: 0.25rem;   /* 4px */
+    --spacing-sm: 0.5rem;    /* 8px */
+    --spacing-md: 1rem;      /* 16px */
+    --spacing-lg: 1.5rem;    /* 24px */
+    --spacing-xl: 2rem;      /* 32px */
+    --spacing-2xl: 3rem;     /* 48px */
+    --spacing-3xl: 4rem;     /* 64px */
+
+    /* ================================
+       BORDES Y RADIOS
+       ================================ */
+
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 16px;
+    --border-radius-full: 9999px;
+
+    --border-width-thin: 1px;
+    --border-width-medium: 2px;
+    --border-width-thick: 4px;
+
+    /* ================================
+       TRANSICIONES
+       ================================ */
+
+    --transition-fast: 150ms ease;
+    --transition-base: 200ms ease;
+    --transition-slow: 300ms ease;
+    --transition-slower: 500ms ease;
+
+    /* ================================
+       Z-INDEX
+       ================================ */
+
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+    --z-notification: 1080;
+
+    /* ================================
+       LAYOUT
+       ================================ */
+
+    --header-height: 70px;
+    --footer-height: 60px;
+    --sidebar-width: 360px;
+    --sidebar-collapsed-width: 60px;
+
+    --container-max-width: 2000px;
+    --content-max-width: 1400px;
+
+    /* ================================
+       COMPONENTES ESPECÍFICOS
+       ================================ */
+
+    /* Paneles */
+    --panel-padding: var(--spacing-lg);
+    --panel-header-height: 60px;
+
+    /* Botones */
+    --btn-padding-y: 0.625rem;  /* 10px */
+    --btn-padding-x: 1rem;      /* 16px */
+    --btn-padding-sm-y: 0.375rem;  /* 6px */
+    --btn-padding-sm-x: 0.75rem;   /* 12px */
+    --btn-padding-lg-y: 0.875rem;  /* 14px */
+    --btn-padding-lg-x: 1.5rem;    /* 24px */
+
+    /* Inputs */
+    --input-padding-y: 0.625rem;
+    --input-padding-x: 0.75rem;
+    --input-height: 42px;
+
+    /* Cards */
+    --card-padding: var(--spacing-md);
+    --card-shadow: 0 2px 8px var(--claude-shadow);
+
+    /* Gráficos */
+    --chart-height: 280px;
+    --chart-padding: var(--spacing-md);
+
+    /* ================================
+       TEMA OSCURO
+       ================================ */
+}
+
+/* Variables para tema oscuro */
+[data-theme="dark"] {
+    /* Colores de fondo invertidos */
+    --claude-bg: #1A1A1A;
+    --claude-bg-secondary: #2A2A2A;
+    --claude-bg-tertiary: #3A3A3A;
+    --claude-bg-hover: #353535;
+
+    /* Colores de texto invertidos */
+    --claude-text: #F4F3EE;
+    --claude-text-muted: #B1ADA1;
+    --claude-text-light: #6B6B6B;
+
+    /* Bordes más oscuros */
+    --claude-border: #3A3A3A;
+    --claude-border-light: #2A2A2A;
+    --claude-border-dark: #4A4A4A;
+
+    /* Sombras más oscuras */
+    --claude-shadow: rgba(0, 0, 0, 0.3);
+    --claude-shadow-sm: rgba(0, 0, 0, 0.2);
+    --claude-shadow-md: rgba(0, 0, 0, 0.4);
+    --claude-shadow-lg: rgba(0, 0, 0, 0.5);
+    --claude-shadow-xl: rgba(0, 0, 0, 0.6);
+}
+
+/* ================================
+   VARIABLES DE ANIMACIÓN
+   ================================ */
+
+:root {
+    --animation-duration-fast: 200ms;
+    --animation-duration-normal: 300ms;
+    --animation-duration-slow: 500ms;
+
+    --animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --animation-timing-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ================================
+   VARIABLES DE VISUALIZACIÓN
+   ================================ */
+
+:root {
+    /* Colores de nodos */
+    --node-color-backbone: #7A8A5E;
+    --node-color-area1: #C15F3C;
+    --node-color-area2: #CC8844;
+    --node-color-area3: #7B94A6;
+    --node-color-selected: #B8654D;
+
+    /* Colores de enlaces */
+    --link-color-up: #B1ADA1;
+    --link-color-down: #B8654D;
+    --link-color-selected: #C15F3C;
+    --link-color-animated: #7A8A5E;
+
+    /* Tamaños de visualización */
+    --vis-2d-height: 450px;
+    --vis-3d-height: 400px;
+
+    /* Colores de gráficos */
+    --chart-color-1: rgba(193, 95, 60, 0.8);
+    --chart-color-2: rgba(122, 138, 94, 0.8);
+    --chart-color-3: rgba(204, 136, 68, 0.8);
+    --chart-color-4: rgba(123, 148, 166, 0.8);
+    --chart-color-5: rgba(184, 101, 77, 0.8);
+}
+
+/* ================================
+   VARIABLES DE TABLA
+   ================================ */
+
+:root {
+    --table-border-color: var(--claude-border-light);
+    --table-header-bg: var(--claude-bg-secondary);
+    --table-row-hover: var(--claude-bg-tertiary);
+    --table-row-selected: rgba(193, 95, 60, 0.1);
+}
+
+/* ================================
+   VARIABLES DE LOG
+   ================================ */
+
+:root {
+    --log-bg: var(--claude-bg-secondary);
+    --log-border: var(--claude-border);
+    --log-text: var(--claude-text);
+    --log-time-color: var(--claude-primary);
+    --log-success-color: var(--claude-success);
+    --log-warning-color: var(--claude-warning);
+    --log-error-color: var(--claude-danger);
+    --log-info-color: var(--claude-info);
+}
+
+/* ================================
+   BREAKPOINTS (para responsive)
+   ================================ */
+
+:root {
+    --breakpoint-xs: 0;
+    --breakpoint-sm: 576px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 992px;
+    --breakpoint-xl: 1200px;
+    --breakpoint-2xl: 1400px;
+}
+
+/* ================================
+   UTILIDADES
+   ================================ */
+
+:root {
+    --scrollbar-width: 10px;
+    --scrollbar-thumb-color: var(--claude-text-light);
+    --scrollbar-track-color: var(--claude-bg-secondary);
+}

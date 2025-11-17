@@ -1,0 +1,454 @@
+/* ========================================
+   RESET Y NORMALIZE CSS
+   OSPF Simulator Pro v5.0
+   ======================================== */
+
+/* ================================
+   BOX SIZING RESET
+   ================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ================================
+   HTML Y BODY BASE
+   ================================ */
+
+html {
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+    color: var(--claude-text);
+    background-color: var(--claude-bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ================================
+   TIPOGRAFÍA
+   ================================ */
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    padding: 0;
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    color: var(--claude-text);
+}
+
+h1 { font-size: var(--font-size-3xl); }
+h2 { font-size: var(--font-size-2xl); }
+h3 { font-size: var(--font-size-xl); }
+h4 { font-size: var(--font-size-lg); }
+h5 { font-size: var(--font-size-base); }
+h6 { font-size: var(--font-size-sm); }
+
+p {
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    color: var(--claude-primary);
+    text-decoration: none;
+    transition: color var(--transition-base);
+}
+
+a:hover {
+    color: var(--claude-primary-dark);
+    text-decoration: underline;
+}
+
+a:focus {
+    outline: 2px solid var(--claude-primary);
+    outline-offset: 2px;
+}
+
+strong, b {
+    font-weight: var(--font-weight-bold);
+}
+
+em, i {
+    font-style: italic;
+}
+
+small {
+    font-size: var(--font-size-sm);
+}
+
+code {
+    font-family: var(--font-family-mono);
+    font-size: 0.9em;
+    padding: 0.125rem 0.25rem;
+    background-color: var(--claude-bg-secondary);
+    border-radius: var(--border-radius-sm);
+}
+
+pre {
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-sm);
+    margin: 0;
+    padding: var(--spacing-md);
+    background-color: var(--claude-bg-secondary);
+    border-radius: var(--border-radius-md);
+    overflow-x: auto;
+}
+
+pre code {
+    padding: 0;
+    background-color: transparent;
+}
+
+/* ================================
+   LISTAS
+   ================================ */
+
+ul, ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+li {
+    margin: 0;
+    padding: 0;
+}
+
+/* ================================
+   ELEMENTOS DE FORMULARIO
+   ================================ */
+
+button {
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+button:focus {
+    outline: none;
+}
+
+input,
+textarea,
+select {
+    margin: 0;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    background-color: transparent;
+    border: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+textarea {
+    resize: vertical;
+}
+
+select {
+    cursor: pointer;
+}
+
+label {
+    cursor: pointer;
+}
+
+fieldset {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+legend {
+    padding: 0;
+}
+
+/* ================================
+   TABLAS
+   ================================ */
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    width: 100%;
+}
+
+th,
+td {
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+/* ================================
+   IMÁGENES Y MEDIA
+   ================================ */
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+svg {
+    fill: currentColor;
+}
+
+/* ================================
+   OTROS ELEMENTOS
+   ================================ */
+
+hr {
+    margin: 0;
+    padding: 0;
+    border: none;
+    height: var(--border-width-thin);
+    background-color: var(--claude-border-light);
+}
+
+blockquote {
+    margin: 0;
+    padding: 0;
+}
+
+figure {
+    margin: 0;
+    padding: 0;
+}
+
+figcaption {
+    font-size: var(--font-size-sm);
+    color: var(--claude-text-muted);
+}
+
+/* ================================
+   ELEMENTOS OCULTOS
+   ================================ */
+
+[hidden] {
+    display: none !important;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* ================================
+   SCROLLBAR PERSONALIZADO
+   ================================ */
+
+::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+    height: var(--scrollbar-width);
+}
+
+::-webkit-scrollbar-track {
+    background-color: var(--scrollbar-track-color);
+    border-radius: var(--border-radius-sm);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb-color);
+    border-radius: var(--border-radius-sm);
+    transition: background-color var(--transition-base);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--claude-primary);
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
+}
+
+/* ================================
+   SELECCIÓN DE TEXTO
+   ================================ */
+
+::selection {
+    background-color: rgba(193, 95, 60, 0.3);
+    color: var(--claude-text);
+}
+
+::-moz-selection {
+    background-color: rgba(193, 95, 60, 0.3);
+    color: var(--claude-text);
+}
+
+/* ================================
+   FOCUS VISIBLE
+   ================================ */
+
+:focus-visible {
+    outline: 2px solid var(--claude-primary);
+    outline-offset: 2px;
+}
+
+/* ================================
+   REMOVE DEFAULT STYLES
+   ================================ */
+
+/* Remove default button styles */
+button::-moz-focus-inner {
+    border: 0;
+    padding: 0;
+}
+
+/* Remove default input styles */
+input::-webkit-search-decoration,
+input::-webkit-search-cancel-button,
+input::-webkit-search-results-button,
+input::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+}
+
+/* Remove default select arrow */
+select::-ms-expand {
+    display: none;
+}
+
+/* ================================
+   PRINT STYLES
+   ================================ */
+
+@media print {
+    *,
+    *::before,
+    *::after {
+        background: transparent !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+
+    a,
+    a:visited {
+        text-decoration: underline;
+    }
+
+    a[href]::after {
+        content: " (" attr(href) ")";
+    }
+
+    abbr[title]::after {
+        content: " (" attr(title) ")";
+    }
+
+    img {
+        page-break-inside: avoid;
+    }
+
+    p,
+    h2,
+    h3 {
+        orphans: 3;
+        widows: 3;
+    }
+
+    h2,
+    h3 {
+        page-break-after: avoid;
+    }
+}
+
+/* ================================
+   ACCESSIBILITY
+   ================================ */
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    * {
+        border-color: currentColor;
+    }
+}
+
+/* ================================
+   WEBKIT AUTOFILL
+   ================================ */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--claude-text);
+    -webkit-box-shadow: 0 0 0px 1000px var(--claude-bg) inset;
+    transition: background-color 5000s ease-in-out 0s;
+}

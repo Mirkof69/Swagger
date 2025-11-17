@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="OSPF Simulator Pro - Simulador profesional de redes OSPF con visualización 2D/3D">
+    <meta name="keywords" content="OSPF, simulador, redes, routing, networking, dijkstra">
+    <meta name="author" content="OSPF Simulator Team">
+    <title>🌐 OSPF Simulator Pro v5.0</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+
+    <!-- External Libraries CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- External Libraries JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/standalone/umd/vis-network.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <!-- ======================================== -->
+    <!-- HEADER -->
+    <!-- ======================================== -->
+    <header id="main-header">
+        <div class="header-container">
+            <div class="header-left">
+                <h1>
+                    <span class="header-icon">🌐</span>
+                    <span class="header-title">OSPF Simulator Pro</span>
+                    <span class="header-version">v5.0</span>
+                </h1>
+            </div>
+            <div class="header-center">
+                <nav class="header-nav">
+                    <button class="nav-btn active" data-page="simulator">
+                        <i class="fas fa-network-wired"></i> Simulador
+                    </button>
+                    <button class="nav-btn" data-page="analytics">
+                        <i class="fas fa-chart-line"></i> Análisis
+                    </button>
+                    <button class="nav-btn" data-page="documentation">
+                        <i class="fas fa-book"></i> Docs
+                    </button>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="header-badges">
+                    <span class="badge badge-primary">2D & 3D</span>
+                    <span class="badge badge-success">LaTeX</span>
+                    <span class="badge badge-info">Real-time</span>
+                </div>
+                <button class="btn-icon" id="themeToggle" title="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="btn-icon" id="fullscreenToggle" title="Pantalla completa">
+                    <i class="fas fa-expand"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================== -->
+    <!-- MAIN CONTAINER -->
+    <!-- ======================================== -->
+    <div class="main-container">
+        <!-- LEFT PANEL: CONTROLS -->
+        <aside class="panel panel-left" id="controlPanel">
+            <div class="panel-header">
+                <h2>
+                    <i class="fas fa-cog"></i>
+                    Panel de Control
+                </h2>
+                <button class="btn-collapse" data-target="controlPanel">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+
+            <div class="panel-content">
+                <!-- Topology Selection -->
+                <section class="control-section">
+                    <h3><i class="fas fa-map"></i> Topología</h3>
+                    <div class="form-group">
+                        <label for="topologySelect">Seleccionar topología</label>
+                        <select id="topologySelect" class="form-control">
+                            <option value="campus">Campus Universitario (3 áreas)</option>
+                            <option value="isp">ISP Proveedor (Backbone + Regiones)</option>
+                            <option value="datacenter">Data Center (Alta redundancia)</option>
+                            <option value="mesh">Malla Completa (6 nodos)</option>
+                            <option value="ring">Topología en Anillo (8 nodos)</option>
+                            <option value="star">Topología Estrella (6 extremos)</option>
+                            <option value="hierarchical">Jerárquica (Core/Dist/Access)</option>
+                            <option value="custom">Personalizada (Vacía)</option>
+                        </select>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="loadTopoBtn">
+                            <i class="fas fa-download"></i> Cargar
+                        </button>
+                        <button class="btn btn-danger" id="clearBtn">
+                            <i class="fas fa-trash"></i> Limpiar
+                        </button>
+                    </div>
+                </section>
+
+                <div class="separator"></div>
+
+                <!-- Add Elements -->
+                <section class="control-section">
+                    <h3><i class="fas fa-plus-circle"></i> Agregar Elementos</h3>
+                    <div class="btn-grid">
+                        <button class="btn btn-secondary" id="addRouterBtn">
+                            <i class="fas fa-server"></i> Router
+                        </button>
+                        <button class="btn btn-secondary" id="addLinkBtn">
+                            <i class="fas fa-link"></i> Enlace
+                        </button>
+                        <button class="btn btn-secondary" id="delBtn">
+                            <i class="fas fa-times"></i> Eliminar
+                        </button>
+                        <button class="btn btn-secondary" id="autoDrBtn">
+                            <i class="fas fa-crown"></i> DR/BDR
+                        </button>
+                    </div>
+                </section>
+
+                <div class="separator"></div>
+
+                <!-- Bandwidth Configuration -->
+                <section class="control-section">
+                    <h3><i class="fas fa-tachometer-alt"></i> Ancho de Banda</h3>
+                    <div class="form-group">
+                        <label for="bandwidthSelect">Predeterminado</label>
+                        <select id="bandwidthSelect" class="form-control">
+                            <option value="100000">100 Gbps</option>
+                            <option value="40000">40 Gbps</option>
+                            <option value="10000">10 Gbps</option>
+                            <option value="1000" selected>1 Gbps (GigE)</option>
+                            <option value="100">100 Mbps (FastE)</option>
+                            <option value="10">10 Mbps (Ethernet)</option>
+                            <option value="1.544">T1 (1.544 Mbps)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bwManual">Personalizado (Mbps)</label>
+                        <div class="input-group">
+                            <input type="number" id="bwManual" class="form-control" min="1" value="1000" placeholder="Mbps">
+                            <button class="btn btn-primary" id="applyBwBtn">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="info-box">
+                        <i class="fas fa-info-circle"></i>
+                        Selecciona un enlace y aplica el ancho de banda.
+                    </div>
+                </section>
+
+                <div class="separator"></div>
+
+                <!-- Links Table -->
+                <section class="control-section">
+                    <h3><i class="fas fa-table"></i> Enlaces Configurados</h3>
+                    <div class="table-container">
+                        <table id="linksTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Enlace</th>
+                                    <th>BW</th>
+                                    <th>Costo</th>
+                                    <th>Estado</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="5" class="no-data">Sin enlaces configurados</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <div class="separator"></div>
+
+                <!-- OSPF Formulas -->
+                <section class="control-section">
+                    <h3><i class="fas fa-square-root-alt"></i> Fórmulas OSPF</h3>
+                    <div class="latex-section">
+                        <div class="latex-title">Cálculo del Costo</div>
+                        <div class="latex-formula">
+                            \[ \text{Costo} = \frac{BW_{ref}}{BW_{enlace}} \]
+                        </div>
+                    </div>
+                    <div class="latex-section">
+                        <div class="latex-title">Algoritmo SPF (Dijkstra)</div>
+                        <div class="latex-formula">
+                            \[ d(v) = \min_{u \in V} \{ d(u) + w(u,v) \} \]
+                        </div>
+                    </div>
+                    <div class="latex-section">
+                        <div class="latex-title">Tiempo de Convergencia</div>
+                        <div class="latex-formula">
+                            \[ T_{conv} = T_{hello} + T_{dead} + T_{spf} + T_{fib} \]
+                        </div>
+                    </div>
+                </section>
+
+                <div class="separator"></div>
+
+                <!-- Notes -->
+                <section class="control-section">
+                    <h3><i class="fas fa-sticky-note"></i> Notas</h3>
+                    <div class="form-group">
+                        <input type="text" id="smallComment" class="form-control" placeholder="Agregar nota..." maxlength="200">
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="addCommentBtn">
+                            <i class="fas fa-plus"></i> Añadir
+                        </button>
+                        <button class="btn btn-secondary" id="clearLogBtn">
+                            <i class="fas fa-eraser"></i> Limpiar
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </aside>
+
+        <!-- CENTER PANEL: VISUALIZATION -->
+        <section class="panel panel-center" id="visualPanel">
+            <div class="panel-header">
+                <h2>
+                    <i class="fas fa-project-diagram"></i>
+                    Visualización de Red
+                </h2>
+                <div class="panel-actions">
+                    <button class="btn-icon" id="screenshotBtn" title="Captura de pantalla">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                    <button class="btn-icon" id="refreshBtn" title="Actualizar">
+                        <i class="fas fa-sync"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel-content">
+                <!-- 2D Visualization -->
+                <section class="visualization-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-map-marked-alt"></i> Vista 2D Interactiva</h3>
+                        <div class="view-controls">
+                            <button class="btn-sm btn-icon" id="zoomInBtn" title="Acercar">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="btn-sm btn-icon" id="zoomOutBtn" title="Alejar">
+                                <i class="fas fa-search-minus"></i>
+                            </button>
+                            <button class="btn-sm btn-icon" id="fitBtn" title="Ajustar">
+                                <i class="fas fa-compress"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="net2d" class="visualization-canvas"></div>
+                </section>
+
+                <div class="separator"></div>
+
+                <!-- 3D Visualization -->
+                <section class="visualization-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-cube"></i> Vista 3D (Rotación automática)</h3>
+                        <div class="view-controls">
+                            <button class="btn-sm btn-secondary" id="toggle3dBtn">
+                                <i class="fas fa-play"></i> Rotar
+                            </button>
+                            <button class="btn-sm btn-secondary" id="syncBtn">
+                                <i class="fas fa-sync"></i> Sync
+                            </button>
+                            <button class="btn-sm btn-secondary" id="resetCameraBtn">
+                                <i class="fas fa-video"></i> Reset
+                            </button>
+                            <button class="btn-sm btn-secondary" id="toggleGridBtn">
+                                <i class="fas fa-th"></i> Grid
+                            </button>
+                        </div>
+                    </div>
+                    <div id="three3d" class="visualization-canvas"></div>
+                </section>
+
+                <div class="separator"></div>
+
+                <!-- Charts Section -->
+                <section class="charts-section">
+                    <h3><i class="fas fa-chart-pie"></i> Gráficos de Análisis</h3>
+                    <div class="charts-grid">
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h4>Comparativa de Protocolos</h4>
+                            </div>
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h4>Costos OSPF por Enlace</h4>
+                            </div>
+                            <canvas id="costChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h4>Utilización de Enlaces</h4>
+                            </div>
+                            <canvas id="utilizationChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h4>Distribución de Áreas</h4>
+                            </div>
+                            <canvas id="areaChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="separator"></div>
+
+                <!-- Route Calculator -->
+                <section class="route-section">
+                    <h3><i class="fas fa-route"></i> Calculadora de Rutas Shortest Path</h3>
+                    <div class="route-calculator">
+                        <div class="route-inputs">
+                            <div class="form-group">
+                                <label for="routeSrc">Origen</label>
+                                <select id="routeSrc" class="form-control"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="routeDst">Destino</label>
+                                <select id="routeDst" class="form-control"></select>
+                            </div>
+                            <button class="btn btn-primary" id="calcPathBtn">
+                                <i class="fas fa-calculator"></i> Calcular
+                            </button>
+                        </div>
+                        <div id="routeResult" class="route-result">
+                            <i class="fas fa-info-circle"></i> Selecciona origen y destino para calcular la ruta más corta.
+                        </div>
+                    </div>
+                </section>
+
+                <div class="separator"></div>
+
+                <!-- OSPF Simulation -->
+                <section class="simulation-section">
+                    <h3><i class="fas fa-play-circle"></i> Simulación OSPF Paso a Paso</h3>
+                    <div class="simulation-controls">
+                        <button class="btn btn-secondary" id="discoverBtn">
+                            <i class="fas fa-search"></i> 1. Vecinos
+                        </button>
+                        <button class="btn btn-secondary" id="lsaBtn">
+                            <i class="fas fa-envelope"></i> 2. LSAs
+                        </button>
+                        <button class="btn btn-secondary" id="spfBtn">
+                            <i class="fas fa-project-diagram"></i> 3. SPF
+                        </button>
+                        <button class="btn btn-primary" id="animateBtn">
+                            <i class="fas fa-play"></i> Animar Ruta
+                        </button>
+                        <button class="btn btn-secondary" id="floodBtn">
+                            <i class="fas fa-water"></i> Flooding
+                        </button>
+                        <button class="btn btn-secondary" id="convergenceBtn">
+                            <i class="fas fa-clock"></i> Convergencia
+                        </button>
+                    </div>
+                    <div class="info-box">
+                        <strong>Proceso OSPF:</strong> 1) Hello packets → 2) LSA flooding → 3) LSDB sync → 4) SPF (Dijkstra) → 5) FIB install
+                    </div>
+                </section>
+
+                <div class="separator"></div>
+
+                <!-- Network Statistics -->
+                <section class="stats-section">
+                    <h3><i class="fas fa-chart-bar"></i> Estadísticas de Red</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-server"></i></div>
+                            <div class="stat-value" id="statRouters">0</div>
+                            <div class="stat-label">Routers</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-link"></i></div>
+                            <div class="stat-value" id="statLinks">0</div>
+                            <div class="stat-label">Enlaces</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="stat-value" id="statAreas">0</div>
+                            <div class="stat-label">Áreas</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                            <div class="stat-value" id="statTotalCost">0</div>
+                            <div class="stat-label">Costo Total</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="costProgress"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-tachometer-alt"></i></div>
+                            <div class="stat-value" id="statAvgBw">0 Mbps</div>
+                            <div class="stat-label">Ancho Promedio</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="bwProgress"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL: LOGS AND DEBUG -->
+        <aside class="panel panel-right" id="debugPanel">
+            <div class="panel-header">
+                <h2>
+                    <i class="fas fa-terminal"></i>
+                    Logs y Debug
+                </h2>
+                <button class="btn-collapse" data-target="debugPanel">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="panel-content">
+                <!-- Event Logs -->
+                <section class="debug-section">
+                    <h3><i class="fas fa-list"></i> Registro de Eventos</h3>
+                    <div id="logArea" class="log-container"></div>
+                    <div class="log-controls">
+                        <button class="btn-sm btn-secondary" id="exportLogsBtn">
+                            <i class="fas fa-download"></i> Exportar
+                        </button>
+                        <button class="btn-sm btn-secondary" id="clearLogsBtn">
+                            <i class="fas fa-trash"></i> Limpiar
+                        </button>
+                    </div>
+                </section>
+
+                <div class="separator"></div>
+
+                <!-- Element Details -->
+                <section class="debug-section">
+                    <h3><i class="fas fa-info-circle"></i> Detalles del Elemento</h3>
+                    <div id="selectionDetails" class="details-container">
+                        <div class="no-data">
+                            <i class="fas fa-mouse-pointer"></i>
+                            Selecciona un nodo o enlace
+                        </div>
+                    </div>
+                </section>
+
+                <div class="separator"></div>
+
+                <!-- Debug Tools -->
+                <section class="debug-section">
+                    <h3><i class="fas fa-tools"></i> Herramientas de Debug</h3>
+                    <div class="btn-grid">
+                        <button class="btn btn-secondary" id="analyzeComplexityBtn">
+                            <i class="fas fa-chart-pie"></i> Complejidad
+                        </button>
+                        <button class="btn btn-secondary" id="findCriticalBtn">
+                            <i class="fas fa-exclamation-triangle"></i> Críticos
+                        </button>
+                        <button class="btn btn-secondary" id="simulateFailureBtn">
+                            <i class="fas fa-bolt"></i> Fallo
+                        </button>
+                        <button class="btn btn-secondary" id="restoreAllBtn">
+                            <i class="fas fa-redo"></i> Restaurar
+                        </button>
+                    </div>
+                    <div id="debugOutput" class="debug-output"></div>
+                </section>
+
+                <div class="separator"></div>
+
+                <!-- CLI Editor -->
+                <section class="debug-section">
+                    <h3><i class="fas fa-terminal"></i> Editor CLI</h3>
+                    <textarea id="cliBox" class="cli-editor" spellcheck="false">! Configuración OSPF
+router ospf 1
+ router-id 1.1.1.1
+ network 10.0.0.0 0.255.255.255 area 0
+ auto-cost reference-bandwidth 10000
+!</textarea>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="simCliBtn">
+                            <i class="fas fa-play"></i> Simular
+                        </button>
+                        <button class="btn btn-secondary" id="validateCliBtn">
+                            <i class="fas fa-check"></i> Validar
+                        </button>
+                    </div>
+                </section>
+
+                <div class="separator"></div>
+
+                <!-- Import/Export -->
+                <section class="debug-section">
+                    <h3><i class="fas fa-exchange-alt"></i> Importar / Exportar</h3>
+                    <div class="btn-grid">
+                        <button class="btn btn-primary" id="exportJsonBtn">
+                            <i class="fas fa-file-code"></i> JSON
+                        </button>
+                        <button class="btn btn-primary" id="exportConfigBtn">
+                            <i class="fas fa-file-alt"></i> Config
+                        </button>
+                        <button class="btn btn-primary" id="exportCsvBtn">
+                            <i class="fas fa-file-csv"></i> CSV
+                        </button>
+                        <button class="btn btn-secondary" id="importBtn">
+                            <i class="fas fa-upload"></i> Importar
+                        </button>
+                    </div>
+                </section>
+
+                <div class="separator"></div>
+
+                <!-- OSPF Configuration -->
+                <section class="debug-section">
+                    <h3><i class="fas fa-cogs"></i> Configuración OSPF</h3>
+                    <div class="form-group">
+                        <label for="refBwInput">Ancho de Referencia (Mbps)</label>
+                        <input type="number" id="refBwInput" class="form-control" value="100" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="helloTimerInput">Hello Timer (segundos)</label>
+                        <input type="number" id="helloTimerInput" class="form-control" value="10" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="deadTimerInput">Dead Timer (segundos)</label>
+                        <input type="number" id="deadTimerInput" class="form-control" value="40" min="1">
+                    </div>
+                    <button class="btn btn-primary btn-block" id="applyAdvancedBtn">
+                        <i class="fas fa-save"></i> Aplicar Configuración
+                    </button>
+                </section>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ======================================== -->
+    <!-- FOOTER -->
+    <!-- ======================================== -->
+    <footer id="main-footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <p><strong>OSPF Simulator Pro v5.0</strong> - Professional Network Simulator</p>
+                <p class="footer-tech">
+                    <i class="fas fa-code"></i> Built with: Vis.js, Three.js, Chart.js, MathJax
+                </p>
+            </div>
+            <div class="footer-center">
+                <p>© 2025 OSPF Simulator Team | All rights reserved</p>
+            </div>
+            <div class="footer-right">
+                <a href="#" class="footer-link"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" class="footer-link"><i class="fas fa-book"></i> Documentation</a>
+                <a href="#" class="footer-link"><i class="fas fa-question-circle"></i> Help</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================================== -->
+    <!-- MODAL -->
+    <!-- ======================================== -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Información</h2>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <p>Contenido del modal</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modalCloseBtn">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Cargando OSPF Simulator...</p>
+    </div>
+
+    <!-- ======================================== -->
+    <!-- JAVASCRIPT MODULES -->
+    <!-- ======================================== -->
+    <!-- Core JS -->
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/config.js"></script>
+    <script type="module" src="js/utils.js"></script>
+
+    <!-- Network Modules -->
+    <script type="module" src="js/network2d.js"></script>
+    <script type="module" src="js/network3d.js"></script>
+    <script type="module" src="js/ospf.js"></script>
+    <script type="module" src="js/dijkstra.js"></script>
+
+    <!-- UI Modules -->
+    <script type="module" src="js/charts.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/logger.js"></script>
+
+    <!-- Data Modules -->
+    <script type="module" src="js/import-export.js"></script>
+    <script type="module" src="js/topologies.js"></script>
+</body>
+</html>
